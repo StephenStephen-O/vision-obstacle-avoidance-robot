@@ -1,0 +1,35 @@
+#VRML_SIM R2027a utf8
+# A four-wheeled robot from Webots' own library, with a wide camera added at the front.
+# Webots downloads the 3D model from its library the first time you open the world.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/robots/husarion/rosbot/protos/Rosbot.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/devices/orbbec/protos/Astra.proto"
+
+PROTO VisionRobot [
+  field SFVec3f    translation    0 0 0
+  field SFRotation rotation       0 0 1 0
+  field SFString   name           "vision robot"
+  field SFString   controller     "vision_nav"
+  field MFString   controllerArgs []
+]
+{
+  Rosbot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller IS controller
+    controllerArgs IS controllerArgs
+    cameraSlot [
+      Astra { name "camera" }
+      Camera {                      # the camera the code uses
+        translation 0.035 0 0.02
+        rotation 0 1 0 0.22         # tilted down 0.22 rad (about 13 degrees)
+        name "camera wide"
+        fieldOfView 1.7             # 97 degrees
+        width 960
+        height 540
+        antiAliasing TRUE
+      }
+    ]
+  }
+}
