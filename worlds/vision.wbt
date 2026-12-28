@@ -1,0 +1,68 @@
+#VRML_SIM R2027a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "../protos/VisionRobot.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/factory/containers/protos/CardboardBox.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/factory/containers/protos/WoodenBox.proto"
+
+WorldInfo { title "Robot vision" basicTimeStep 16 }
+Viewpoint { orientation -0.3754 0.3754 0.8474 1.7356 position 0.0 -3.9 4.3 }
+TexturedBackground { texture "empty_office" luminosity 1.35 }
+DEF BGL TexturedBackgroundLight { texture "empty_office" luminosity 1.4 }
+DEF KEY DirectionalLight { direction -0.45 0.55 -1 intensity 4.5 castShadows TRUE color 1 0.97 0.92 }
+DEF FILL DirectionalLight { direction 0.7 -0.4 -0.8 intensity 1.0 color 0.8 0.9 1 }
+DEF ARENA RectangleArena {
+  floorSize 4.0 3.0 floorTileSize 4.0 3.0
+  floorAppearance PBRAppearance { baseColor 0.13 0.25 0.40 roughness 0.92 metalness 0 }
+  wallThickness 0.04 wallHeight 0.3
+  wallAppearance PBRAppearance { baseColor 0.93 0.93 0.91 roughness 0.8 metalness 0 }
+}
+CardboardBox {
+  translation -0.900 0.600 0.175
+  rotation 0 0 1 0.2000
+  name "obstacle 0"
+  size 0.35 0.35 0.35
+}
+WoodenBox {
+  translation -0.300 -0.300 0.200
+  rotation 0 0 1 0.5000
+  name "obstacle 1"
+  size 0.4 0.4 0.4
+}
+CardboardBox {
+  translation 0.500 0.550 0.225
+  rotation 0 0 1 -0.3000
+  name "obstacle 2"
+  size 0.45 0.45 0.45
+}
+CardboardBox {
+  translation 0.900 -0.600 0.150
+  rotation 0 0 1 0.9000
+  name "obstacle 3"
+  size 0.3 0.3 0.3
+}
+WoodenBox {
+  translation 1.450 0.300 0.175
+  rotation 0 0 1 0.0000
+  name "obstacle 4"
+  size 0.35 0.35 0.35
+}
+CardboardBox {
+  translation -1.350 -0.850 0.150
+  rotation 0 0 1 0.4000
+  name "obstacle 5"
+  size 0.3 0.3 0.3
+}
+CardboardBox {
+  translation 0.050 1.050 0.150
+  rotation 0 0 1 0.7000
+  name "obstacle 6"
+  size 0.3 0.3 0.3
+}
+DEF ROBOT VisionRobot {
+  translation -1.6 0.9 0
+  rotation 0 0 1 -0.6
+  controllerArgs [ "--idle" "1.0" "--duration" "100000" ]
+}
