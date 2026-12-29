@@ -1,6 +1,6 @@
 # Vision obstacle avoidance robot
 
-A virtual robot that finds obstacles with one camera, measures how far away they are, and steers around them. This starter kit has the full code, two rooms to drive in, and the steps to run it yourself.
+A virtual robot that finds obstacles with one camera, measures how far away they are, and steers around them. The full code, two rooms to drive in and the steps to run it yourself are all here.
 
 It's Python and OpenCV, running in [Webots](https://cyberbotics.com), a free, open-source robot simulator. You don't need a robot, an AI model or an API key.
 
