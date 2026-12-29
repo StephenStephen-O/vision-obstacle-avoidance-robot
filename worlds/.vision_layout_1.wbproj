@@ -1,0 +1,7 @@
+Webots Project File version R2027a
+centralWidgetVisible: 1
+textFiles: -1
+consoles: Console:All:All
+renderingDevicePerspectives: vision robot:camera wide;1;0.3;0;0
+renderingDevicePerspectives: vision robot:camera rgb;0;0.3;0;0
+renderingDevicePerspectives: vision robot:camera depth;0;0.3;0;0
